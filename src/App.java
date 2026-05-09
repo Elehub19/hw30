@@ -12,6 +12,7 @@ public class App {
         Product milk = new Product("Молоко", 120);
         Product bread = new Product("Хлеб", 40);
         Product cheese = new Product("Сыр", 200);
+        Product cheese1 = new Product("Сыр", 200);
 
         ProductBasket basket = new ProductBasket();
 
