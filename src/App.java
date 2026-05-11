@@ -1,17 +1,20 @@
 package org.skypro.skyshop;
-import org.skypro.skyshop.basket.ProductBasket;
-import org.skypro.skyshop.product.Product;
 
+import org.skypro.productBasket.ProductBasket;
+import org.skypro.skyshop.product.DiscountedProduct;
+import org.skypro.skyshop.product.FixPriceProduct;
+import org.skypro.skyshop.product.SimpleProduct;
 
 public class App {
-    public static void main(String[] args)
-    {
-        Product apple = new Product("Яблоко", 50);
-        Product banana = new Product("Банан", 70);
-        Product orange = new Product("Апельсин", 90);
-        Product milk = new Product("Молоко", 120);
-        Product bread = new Product("Хлеб", 40);
-        Product cheese = new Product("Сыр", 200);
+    public static void main(String[] args) {
+
+        SimpleProduct apple = new SimpleProduct("Яблоко", 50.0);
+        SimpleProduct banana = new SimpleProduct("Банан", 70.0);
+        DiscountedProduct orange = new DiscountedProduct("Апельсин", 90.0, 15);
+        DiscountedProduct milk = new DiscountedProduct("Молоко", 120.0, 10);
+        FixPriceProduct bread = new FixPriceProduct("Хлеб");
+        SimpleProduct cheese = new SimpleProduct("Сыр", 200.0);
+        FixPriceProduct soup = new FixPriceProduct("Мыло");
 
         ProductBasket basket = new ProductBasket();
 
@@ -23,7 +26,7 @@ public class App {
         basket.addProduct(bread);
 
         System.out.println("\nПытаемся добавить продукт в заполненную корзину:");
-        basket.addProduct(cheese);
+        basket.addProduct(soup);
 
         System.out.println("\nСодержимое корзины:");
         basket.printContents();
@@ -52,4 +55,3 @@ public class App {
                 basket.containsProduct("Яблоко"));
     }
 }
-
